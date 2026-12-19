@@ -1,0 +1,246 @@
+/* ==========================================================================
+   Hoshira – global styles
+   1. Colours and fonts   2. Base   3. Layout helpers   4. Header & footer
+   5. Buttons             6. Home sections               7. Contact page
+   8. Motion
+   ========================================================================== */
+
+/* 1. Colours and fonts ---------------------------------------------------- */
+:root {
+  --linen: #efe6da;      /* main background */
+  --paper: #f6efe6;      /* lighter bands */
+  --sand: #e6d7c4;       /* photo placeholders */
+  --line: #cdb79d;       /* thin borders */
+  --umber: #3b2f27;      /* text and dark band */
+  --text-soft: #5a4a3f;  /* body copy */
+  --muted: #6b5a4e;      /* small notes */
+  --clay: #7a4e3a;       /* links and accent */
+  --on-dark: #f1e8dc;
+
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+
+  --page-width: 1200px;
+  --gutter: clamp(20px, 4vw, 40px);
+}
+
+/* 2. Base ----------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 24px; }
+
+body {
+  margin: 0;
+  background: var(--linen);
+  color: var(--umber);
+  font: 16px/1.6 var(--font-body);
+  overflow-x: clip;
+}
+
+/* Soft paper grain over the whole page */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1, h2 { font-family: var(--font-display); font-weight: 400; margin: 0; }
+h1 { font-size: clamp(56px, 8vw, 96px); line-height: 0.98; letter-spacing: -0.01em; }
+h2 { font-size: clamp(38px, 5vw, 56px); line-height: 1.04; }
+h3 { font-size: 18px; font-weight: 600; margin: 0; }
+p { margin: 0; }
+a { color: var(--clay); }
+a:hover { color: #4e3125; }
+:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
+
+.lead { font-size: 18px; line-height: 1.7; color: var(--text-soft); max-width: 34em; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.eyebrow { font-family: var(--font-display); font-style: italic; font-size: 22px; color: var(--clay); }
+
+/* 3. Layout helpers ------------------------------------------------------- */
+.container { max-width: var(--page-width); margin: 0 auto; padding-inline: var(--gutter); }
+.band { padding-block: clamp(72px, 10vw, 120px); }
+.band-light { background: var(--paper); }
+.band-dark { background: var(--umber); color: var(--on-dark); }
+.split { display: flex; flex-wrap: wrap; gap: 64px; }
+.split > * { flex: 1 1 380px; }
+
+/* 4. Header & footer ------------------------------------------------------ */
+.site-header {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 28px var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+.logo { display: flex; align-items: center; gap: 12px; color: var(--umber); text-decoration: none; }
+.logo svg { color: var(--clay); }
+.logo span { font-family: var(--font-display); font-size: 30px; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px; }
+.site-header nav a { color: var(--umber); text-decoration: none; padding-block: 6px; border-bottom: 1px solid transparent; }
+.site-header nav a:hover, .site-header nav a[aria-current='page'] { border-color: var(--clay); }
+
+.site-footer {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 64px var(--gutter) 56px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.footer-name { font-family: var(--font-display); font-size: 44px; line-height: 1; margin-bottom: 8px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+
+.whatsapp-float {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 50;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--clay);
+  color: var(--paper);
+  box-shadow: 0 10px 28px rgba(59, 47, 39, 0.28);
+  transition: transform 0.3s ease;
+}
+.whatsapp-float:hover { color: var(--paper); transform: translateY(-3px) rotate(-6deg); }
+
+/* 5. Buttons -------------------------------------------------------------- */
+.button-row { display: flex; flex-wrap: wrap; gap: 14px; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font: 500 15px var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.button-dark { background: var(--umber); color: var(--paper); border: 1px solid var(--umber); }
+.button-dark:hover { background: var(--clay); border-color: var(--clay); color: var(--paper); }
+.button-dark:disabled { opacity: 0.6; cursor: progress; }
+.button-outline { background: transparent; color: var(--umber); border: 1px solid var(--umber); }
+.button-outline:hover { background: var(--umber); color: var(--paper); }
+
+/* 6. Home sections -------------------------------------------------------- */
+.hero {
+  position: relative;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter) 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  min-height: min(86vh, 780px);
+}
+.hero-text { display: flex; flex-direction: column; gap: 26px; position: relative; z-index: 1; }
+.hero-text h1 em { color: var(--clay); }
+/* The 3D canvas runs edge to edge behind the hero; the statue sits on the right. */
+.hero-scene { position: absolute; top: -90px; bottom: 0; left: calc(50% - 50vw); width: 100vw; }
+.hint { font-size: 13px; color: var(--muted); }
+
+.section-head { display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: flex-end; justify-content: space-between; margin-bottom: 48px; }
+.section-head p { max-width: 380px; }
+
+.statue-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; }
+.statue-card:nth-child(2) { margin-top: 56px; }
+.statue-photo {
+  aspect-ratio: 4 / 5;
+  background: var(--sand);
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 14px;
+  overflow: hidden;
+  transition: transform 0.6s ease, border-radius 0.6s ease;
+}
+.statue-photo img { width: 100%; height: 100%; object-fit: cover; }
+.statue-card:hover .statue-photo { transform: translateY(-6px); border-radius: 120px 120px 0 0; }
+.statue-caption { display: flex; justify-content: space-between; gap: 12px; padding-top: 14px; }
+.statue-name { font-family: var(--font-display); font-size: 24px; }
+
+.upcoming { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
+.upcoming-item { border-top: 1px solid var(--umber); padding-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+#later h2 { margin-top: 12px; }
+
+.about { display: flex; flex-wrap: wrap; gap: 64px; align-items: center; }
+.about-portrait-wrap { flex: 0 1 360px; }
+.about-portrait {
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  border-radius: 180px 180px 4px 4px;
+  background: var(--sand);
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+.about-portrait img { width: 100%; height: 100%; object-fit: cover; }
+.about-text { flex: 1 1 400px; display: flex; flex-direction: column; gap: 22px; }
+
+.band-dark h2 { margin-bottom: 56px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; }
+.steps li { display: flex; flex-direction: column; gap: 12px; }
+.steps p { color: #d9cbbb; }
+.step-mark { font-family: var(--font-display); font-size: 64px; line-height: 1; color: #d2b79c; }
+
+/* 7. Contact page --------------------------------------------------------- */
+.contact { display: flex; flex-wrap: wrap; gap: 64px; padding-block: 24px 120px; align-items: flex-start; }
+.contact-intro { flex: 1 1 340px; display: flex; flex-direction: column; gap: 24px; }
+.contact-star { width: 140px; height: 140px; margin-left: -20px; }
+.contact-details { margin: 0; display: flex; flex-direction: column; gap: 16px; padding-top: 16px; border-top: 1px solid var(--line); max-width: 420px; }
+.contact-details dt { font-size: 13px; color: var(--muted); }
+.contact-details dd { margin: 2px 0 0; font-size: 18px; }
+
+.contact-card { flex: 1 1 460px; background: var(--paper); padding: clamp(24px, 5vw, 48px); }
+.contact-card form { display: flex; flex-direction: column; gap: 22px; }
+.field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 22px; }
+.contact-card label { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; }
+.contact-card input, .contact-card select, .contact-card textarea {
+  font: 16px/1.5 var(--font-body);
+  color: var(--umber);
+  background: #fffdf9;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 12px 14px;
+  min-height: 48px;
+}
+.contact-card textarea { resize: vertical; }
+.contact-card input:focus, .contact-card select:focus, .contact-card textarea:focus { outline: none; border-color: var(--umber); background: #fff; }
+.form-footer { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+.form-error { color: #8a3b24; font-size: 14px; }
+.thanks { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; padding-block: 32px; }
+
+/* 8. Motion --------------------------------------------------------------- */
+.reveal { transition: opacity 0.9s ease, transform 0.9s ease; }
+.reveal:not(.is-visible) { opacity: 0; transform: translateY(28px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal:not(.is-visible) { opacity: 1; transform: none; transition: none; }
+  .statue-photo, .whatsapp-float, .button { transition: none; }
+}
+
+/* Small screens: statue scene above the text */
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .hero-scene { position: relative; top: 0; left: 0; width: auto; height: 440px; margin-inline: calc(-1 * var(--gutter)); }
+  .statue-card:nth-child(2) { margin-top: 0; }
+}
