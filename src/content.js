@@ -7,14 +7,25 @@
  *  the WhatsApp number or the email address. The rest of the code reads
  *  everything from here.
  *
- *  Photos: put the image files in the folder  public/images/
+ *  LANGUAGES
+ *  Every text has its English and Dutch version right next to each other:
+ *
+ *      title: { en: 'The statues', nl: 'De beelden' },
+ *
+ *  So each text lives in exactly one place. Change the English and the Dutch
+ *  there, and the language menu on the site switches between them.
+ *  Things that are the same in every language (photos, phone number, email,
+ *  sizes) are written once, without { en, nl }.
+ *
+ *  PHOTOS
+ *  Put the image files in the folder  public/images/
  *  and write the file name here, for example  'images/statue-moon.jpg'.
  *  Leave a photo as null to show a soft placeholder instead.
  * ============================================================================
  */
 
 // ---------------------------------------------------------------------------
-// Contact settings
+// Contact settings (same in every language)
 // ---------------------------------------------------------------------------
 export const settings = {
   brandName: 'Hoshira',
@@ -31,45 +42,67 @@ export const settings = {
 export const whatsappUrl = `https://wa.me/${settings.whatsappNumber}`;
 
 // ---------------------------------------------------------------------------
+// Languages in the menu (top right)
+// ---------------------------------------------------------------------------
+// flag can be: 'nl', 'us' or 'gb'. The first language is used when a
+// visitor's browser language is neither of these.
+export const languages = [
+  { code: 'nl', label: 'Nederlands', flag: 'nl' },
+  { code: 'en', label: 'English', flag: 'us' },
+];
+
+// ---------------------------------------------------------------------------
+// Small texts used in several places
+// ---------------------------------------------------------------------------
+export const common = {
+  languageMenu: { en: 'Choose language', nl: 'Kies taal' },
+  home: { en: 'home', nl: 'home' },
+  mainMenu: { en: 'Main menu', nl: 'Hoofdmenu' },
+  whatsappButton: { en: 'Chat with Hoshira on WhatsApp', nl: 'Chat met Hoshira via WhatsApp' },
+};
+
+// ---------------------------------------------------------------------------
 // Menu
 // ---------------------------------------------------------------------------
 export const navigation = [
-  { label: 'Statues', href: '#statues' },
-  { label: 'Coming later', href: '#later' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
+  { label: { en: 'Statues', nl: 'Beelden' }, href: '#statues' },
+  { label: { en: 'Coming later', nl: 'Binnenkort' }, href: '#later' },
+  { label: { en: 'About', nl: 'Over mij' }, href: '#about' },
+  { label: { en: 'Contact', nl: 'Contact' }, href: '#contact' },
 ];
 
 // ---------------------------------------------------------------------------
 // Home page – top part (with the 3D statue)
 // ---------------------------------------------------------------------------
 export const hero = {
-  smallTitle: '3D statues, made in small numbers',
-  titleLine1: 'Small statues,',
-  titleLine2: 'made slowly.',
-  text:
-    'Hoshira designs and prints statues in quiet, natural tones. Each one is shaped layer by ' +
-    'layer and finished with care, to stand on a shelf for a long time.',
-  mainButton: 'Ask about a statue',
-  whatsappButton: 'Message on WhatsApp',
-  hint: 'Drag the statue to turn it',
+  smallTitle: { en: '3D statues, made in small numbers', nl: '3D-beelden, in kleine aantallen gemaakt' },
+  titleLine1: { en: 'Small statues,', nl: 'Kleine beelden,' },
+  titleLine2: { en: 'made slowly.', nl: 'met rust gemaakt.' },
+  text: {
+    en: 'Hoshira designs and prints statues in quiet, natural tones. Each one is shaped layer by layer and finished with care, to stand on a shelf for a long time.',
+    nl: 'Hoshira ontwerpt en print beelden in rustige, natuurlijke tinten. Elk beeld wordt laag voor laag opgebouwd en met zorg afgewerkt, om lang op een plank te blijven staan.',
+  },
+  mainButton: { en: 'Ask about a statue', nl: 'Vraag naar een beeld' },
+  whatsappButton: { en: 'Message on WhatsApp', nl: 'Stuur een WhatsApp' },
+  hint: { en: 'Drag the statue to turn it', nl: 'Sleep het beeld om het te draaien' },
 };
 
 // ---------------------------------------------------------------------------
 // Home page – the statues
 // ---------------------------------------------------------------------------
 export const statues = {
-  title: 'The statues',
-  intro:
-    'A few pieces to start with. Want one, or something close to it? ' +
-    'Send a message and we’ll talk it through.',
-  photoPlaceholder: 'Photo coming soon',
+  title: { en: 'The statues', nl: 'De beelden' },
+  intro: {
+    en: 'A few pieces to start with. Want one, or something close to it? Send a message and we’ll talk it through.',
+    nl: 'Een paar stukken om mee te beginnen. Wil je er een, of iets wat erop lijkt? Stuur een bericht, dan bespreken we het samen.',
+  },
+  photoPlaceholder: { en: 'Photo coming soon', nl: 'Foto volgt binnenkort' },
 
   // Add, remove or reorder statues here.
   items: [
-    { name: 'Statue name', size: '00 cm', photo: null }, // e.g. photo: 'images/statue-1.jpg'
-    { name: 'Statue name', size: '00 cm', photo: null },
-    { name: 'Statue name', size: '00 cm', photo: null },
+    { name: { en: 'Statue name', nl: 'Naam van het beeld' }, size: '00 cm', photo: null }, // e.g. photo: 'images/statue-1.jpg'
+    { name: { en: 'Statue name', nl: 'Naam van het beeld' }, size: '00 cm', photo: null },
+    { name: { en: 'Statue name', nl: 'Naam van het beeld' }, size: '00 cm', photo: null },
   ],
 };
 
@@ -77,11 +110,26 @@ export const statues = {
 // Home page – coming later
 // ---------------------------------------------------------------------------
 export const comingLater = {
-  smallTitle: 'Coming later',
-  title: 'A box for every statue, and a few other things.',
+  smallTitle: { en: 'Coming later', nl: 'Binnenkort' },
+  title: {
+    en: 'A box for every statue, and a few other things.',
+    nl: 'Een doos voor elk beeld, en nog een paar andere dingen.',
+  },
   items: [
-    { title: 'Boxes to pack them', text: 'Sturdy, simple boxes made to fit each statue, for keeping or giving.' },
-    { title: 'Other small objects', text: 'New products will be added here over time. The shop opens later.' },
+    {
+      title: { en: 'Boxes to pack them', nl: 'Dozen om ze in te verpakken' },
+      text: {
+        en: 'Sturdy, simple boxes made to fit each statue, for keeping or giving.',
+        nl: 'Stevige, eenvoudige dozen op maat van elk beeld, om te bewaren of cadeau te geven.',
+      },
+    },
+    {
+      title: { en: 'Other small objects', nl: 'Andere kleine objecten' },
+      text: {
+        en: 'New products will be added here over time. The shop opens later.',
+        nl: 'Hier komen in de loop van de tijd nieuwe producten bij. De webshop opent later.',
+      },
+    },
   ],
 };
 
@@ -89,26 +137,47 @@ export const comingLater = {
 // Home page – about the designer
 // ---------------------------------------------------------------------------
 export const about = {
-  smallTitle: 'The designer',
-  title: 'Hi, I’m Setareh.',
-  text:
-    'I’m the designer behind Hoshira. I shape every statue myself, from the first sketch to the ' +
-    'finished model, and keep adjusting it until the proportions feel right. Hoshira is where I ' +
-    'make the kind of objects I’d want on my own shelf: simple figures, made with patience.',
+  smallTitle: { en: 'The designer', nl: 'De ontwerper' },
+  title: { en: 'Hi, I’m Setareh.', nl: 'Hoi, ik ben Setareh.' },
+  text: {
+    en: 'I’m the designer behind Hoshira. I shape every statue myself, from the first sketch to the finished model, and keep adjusting it until the proportions feel right. Hoshira is where I make the kind of objects I’d want on my own shelf: simple figures, made with patience.',
+    nl: 'Ik ben de ontwerper achter Hoshira. Ik vorm elk beeld zelf, van de eerste schets tot het afgewerkte model, en blijf schaven tot de verhoudingen goed voelen. Bij Hoshira maak ik de objecten die ik zelf op mijn plank zou willen: eenvoudige figuren, met geduld gemaakt.',
+  },
   photo: null, // e.g. 'images/setareh.jpg'
-  photoAlt: 'Portrait of Setareh',
-  photoPlaceholder: 'Portrait',
+  photoAlt: { en: 'Portrait of Setareh', nl: 'Portret van Setareh' },
+  photoPlaceholder: { en: 'Portrait', nl: 'Portret' },
 };
 
 // ---------------------------------------------------------------------------
 // Home page – how a statue is made
 // ---------------------------------------------------------------------------
 export const process = {
-  title: 'How a statue is made',
+  title: { en: 'How a statue is made', nl: 'Zo ontstaat een beeld' },
   steps: [
-    { mark: 'i.', title: 'Shaped on screen', text: 'Each figure starts as a 3D model, adjusted until it feels right.' },
-    { mark: 'ii.', title: 'Printed in layers', text: 'Built up slowly, one thin layer at a time.' },
-    { mark: 'iii.', title: 'Finished by hand', text: 'Cleaned, checked and packed before it leaves.' },
+    {
+      mark: 'i.',
+      title: { en: 'Shaped on screen', nl: 'Vormgegeven op het scherm' },
+      text: {
+        en: 'Each figure starts as a 3D model, adjusted until it feels right.',
+        nl: 'Elk figuur begint als 3D-model en wordt bijgeschaafd tot het goed voelt.',
+      },
+    },
+    {
+      mark: 'ii.',
+      title: { en: 'Printed in layers', nl: 'Laag voor laag geprint' },
+      text: {
+        en: 'Built up slowly, one thin layer at a time.',
+        nl: 'Langzaam opgebouwd, één dunne laag tegelijk.',
+      },
+    },
+    {
+      mark: 'iii.',
+      title: { en: 'Finished by hand', nl: 'Met de hand afgewerkt' },
+      text: {
+        en: 'Cleaned, checked and packed before it leaves.',
+        nl: 'Schoongemaakt, gecontroleerd en ingepakt voordat het vertrekt.',
+      },
+    },
   ],
 };
 
@@ -116,35 +185,50 @@ export const process = {
 // Contact page
 // ---------------------------------------------------------------------------
 export const contact = {
-  title: 'Say hello.',
-  text:
-    'A question about a statue, a custom idea, or just curious about the boxes that are coming? ' +
-    'Write a few lines and you’ll get a reply by email.',
-  emailLabel: 'Email',
-  whatsappLabel: 'Faster',
-  whatsappLink: 'Chat on WhatsApp',
+  title: { en: 'Say hello.', nl: 'Zeg hallo.' },
+  text: {
+    en: 'A question about a statue, a custom idea, or just curious about the boxes that are coming? Write a few lines and you’ll get a reply by email.',
+    nl: 'Een vraag over een beeld, een eigen idee, of benieuwd naar de dozen die eraan komen? Schrijf een paar regels en je krijgt antwoord per e-mail.',
+  },
+  emailLabel: { en: 'Email', nl: 'E-mail' },
+  whatsappLabel: { en: 'Faster', nl: 'Sneller' },
+  whatsappLink: { en: 'Chat on WhatsApp', nl: 'Chat via WhatsApp' },
 
   form: {
-    name: 'Your name',
-    email: 'Email address',
-    topic: 'What is it about?',
-    topics: ['A statue', 'A custom request', 'Boxes and packaging', 'Something else'],
-    message: 'Message',
-    sendButton: 'Send message',
-    sendingButton: 'Sending…',
-    note: 'Sent to', // followed by the email address
+    name: { en: 'Your name', nl: 'Je naam' },
+    email: { en: 'Email address', nl: 'E-mailadres' },
+    topic: { en: 'What is it about?', nl: 'Waar gaat het over?' },
+    topics: [
+      { en: 'A statue', nl: 'Een beeld' },
+      { en: 'A custom request', nl: 'Een speciaal verzoek' },
+      { en: 'Boxes and packaging', nl: 'Dozen en verpakking' },
+      { en: 'Something else', nl: 'Iets anders' },
+    ],
+    message: { en: 'Message', nl: 'Bericht' },
+    sendButton: { en: 'Send message', nl: 'Verstuur bericht' },
+    sendingButton: { en: 'Sending…', nl: 'Bezig met versturen…' },
+    note: { en: 'Sent to', nl: 'Wordt verstuurd naar' }, // followed by the email address
   },
 
-  thanksTitle: 'Thank you.',
-  thanksText: 'Your message is on its way. You’ll hear back soon.',
-  thanksButton: 'Write another',
-  errorText: 'Something went wrong. Please try again, or send an email to',
+  thanksTitle: { en: 'Thank you.', nl: 'Dank je wel.' },
+  thanksText: {
+    en: 'Your message is on its way. You’ll hear back soon.',
+    nl: 'Je bericht is onderweg. Je hoort snel van me.',
+  },
+  thanksButton: { en: 'Write another', nl: 'Nog een bericht schrijven' },
+  errorText: {
+    en: 'Something went wrong. Please try again, or send an email to',
+    nl: 'Er ging iets mis. Probeer het opnieuw, of stuur een e-mail naar',
+  },
 };
 
 // ---------------------------------------------------------------------------
 // Footer
 // ---------------------------------------------------------------------------
 export const footer = {
-  contactFormLink: 'Contact form',
-  whatsappLink: 'WhatsApp',
+  // Shown at the bottom of every page as:  © <current year> Hoshira. All rights reserved.
+  // The year updates automatically; the name comes from settings.brandName.
+  copyright: { en: 'All rights reserved.', nl: 'Alle rechten voorbehouden.' },
+  contactFormLink: { en: 'Contact form', nl: 'Contactformulier' },
+  whatsappLink: { en: 'WhatsApp', nl: 'WhatsApp' },
 };

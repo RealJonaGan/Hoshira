@@ -16,6 +16,11 @@ npm run build   # makes the final site in the dist/ folder
 Everything you see on the site is in **one file: `src/content.js`**.
 Open it, change the words between the quotes, save, and the site updates.
 
+The site is in **English and Dutch**. Every text has both versions side by side,
+for example `title: { en: 'The statues', nl: 'De beelden' }`, so you change each
+text in one place. The language menu (top right) and its flags are set in the
+`languages` list in the same file.
+
 Photos: put the image in `public/images/` (for example `statue-moon.jpg`)
 and write `'images/statue-moon.jpg'` at the right `photo:` line in `src/content.js`.
 
@@ -25,6 +30,7 @@ and write `'images/statue-moon.jpg'` at the right `photo:` line in `src/content.
 src/
   content.js          ALL texts, photos, WhatsApp number and email (edit here)
   App.jsx             Picks the page: home, or contact (#contact)
+  i18n/               Remembers the chosen language (English / Dutch)
   pages/              HomePage and ContactPage
   sections/           The parts of the home page (Hero, Statues, About, ...)
   components/         Header, Footer, WhatsApp button, small helpers
