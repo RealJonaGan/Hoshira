@@ -18,5 +18,7 @@
   "devDependencies": {
     "@vitejs/plugin-react": "^6.3.1",
     "vite": "^8.4.4"
-  }
+  },
+  "license": "UNLICENSED",
+  "author": "Hoshira"
 }

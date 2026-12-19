@@ -1,3 +1,4 @@
+/* © 2026 Hoshira. All rights reserved. See LICENSE. */
 import { Float } from '@react-three/drei';
 import { COLORS } from './palette.js';
 

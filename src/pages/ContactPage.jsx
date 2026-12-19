@@ -1,3 +1,4 @@
+/* © 2026 Hoshira. All rights reserved. See LICENSE. */
 import { lazy, Suspense, useState } from 'react';
 import { contact, settings, whatsappUrl } from '../content.js';
 import { sendContactForm } from '../services/contactForm.js';

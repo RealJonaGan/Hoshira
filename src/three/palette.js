@@ -1,3 +1,4 @@
+/* © 2026 Hoshira. All rights reserved. See LICENSE. */
 /** Colours shared by the 3D scenes, matching the CSS palette. */
 export const COLORS = {
   background: '#efe6da',

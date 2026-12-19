@@ -1,3 +1,4 @@
+/* © 2026 Hoshira. All rights reserved. See LICENSE. */
 import { useEffect, useState } from 'react';
 
 const readHash = () => window.location.hash.replace('#', '');

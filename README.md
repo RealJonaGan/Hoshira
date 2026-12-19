@@ -41,3 +41,8 @@ src/
 - Connect `src/services/contactForm.js` to an email service so forms reach info@hoshira.nl
 - Statue photos, names and sizes in `src/content.js`
 - Portrait photo in `src/content.js`
+
+## Copyright
+
+© 2026 Hoshira. All rights reserved.
+This code is not open source: see [LICENSE](LICENSE). No part of it may be copied or reused without written permission.

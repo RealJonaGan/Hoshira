@@ -1,3 +1,4 @@
+/* © 2026 Hoshira. All rights reserved. See LICENSE. */
 import { useMemo } from 'react';
 import * as THREE from 'three';
 import { COLORS } from './palette.js';

@@ -1,3 +1,4 @@
+/* © 2026 Hoshira. All rights reserved. See LICENSE. */
 /** Small line icons, drawn in the current text colour. */
 
 export function StarIcon({ size = 28 }) {
