@@ -1,3 +1,4 @@
+/* © 2026 Hoshira. All rights reserved. See LICENSE. */
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 

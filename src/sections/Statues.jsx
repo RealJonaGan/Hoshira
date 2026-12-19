@@ -1,3 +1,4 @@
+/* © 2026 Hoshira. All rights reserved. See LICENSE. */
 import { statues } from '../content.js';
 import Reveal from '../components/Reveal.jsx';
 import Photo from '../components/Photo.jsx';

@@ -1,3 +1,4 @@
+/* © 2026 Hoshira. All rights reserved. See LICENSE. */
 import { settings, whatsappUrl } from '../content.js';
 import { WhatsAppIcon } from './Icons.jsx';
 

@@ -1,3 +1,4 @@
+/* © 2026 Hoshira. All rights reserved. See LICENSE. */
 /**
  * ============================================================================
  *  HOSHIRA – ALL WEBSITE CONTENT

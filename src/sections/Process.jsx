@@ -1,3 +1,4 @@
+/* © 2026 Hoshira. All rights reserved. See LICENSE. */
 import { process } from '../content.js';
 import Reveal from '../components/Reveal.jsx';
 

@@ -1,3 +1,4 @@
+/* © 2026 Hoshira. All rights reserved. See LICENSE. */
 import { footer, settings, whatsappUrl } from '../content.js';
 
 export default function Footer() {

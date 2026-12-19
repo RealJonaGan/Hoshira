@@ -1,3 +1,4 @@
+/* © 2026 Hoshira. All rights reserved. See LICENSE. */
 import { lazy, Suspense } from 'react';
 import { hero, whatsappUrl } from '../content.js';
 import { WhatsAppIcon } from '../components/Icons.jsx';

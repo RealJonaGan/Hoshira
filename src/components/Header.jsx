@@ -1,3 +1,4 @@
+/* © 2026 Hoshira. All rights reserved. See LICENSE. */
 import { navigation, settings } from '../content.js';
 import { StarIcon } from './Icons.jsx';
 

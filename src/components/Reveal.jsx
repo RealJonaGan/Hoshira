@@ -1,3 +1,4 @@
+/* © 2026 Hoshira. All rights reserved. See LICENSE. */
 import { useReveal } from '../hooks/useReveal.js';
 
 /** Wraps content so it gently rises into place when scrolled into view. */

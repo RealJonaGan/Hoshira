@@ -1,3 +1,4 @@
+/* © 2026 Hoshira. All rights reserved. See LICENSE. */
 import Hero from '../sections/Hero.jsx';
 import Statues from '../sections/Statues.jsx';
 import ComingLater from '../sections/ComingLater.jsx';

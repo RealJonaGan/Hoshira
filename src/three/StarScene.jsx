@@ -1,3 +1,4 @@
+/* © 2026 Hoshira. All rights reserved. See LICENSE. */
 import { useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import StarMark from './StarMark.jsx';
