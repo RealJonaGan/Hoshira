@@ -2,10 +2,12 @@
 import { lazy, Suspense, useState } from 'react';
 import { contact, settings, whatsappUrl } from '../content.js';
 import { sendContactForm } from '../services/contactForm.js';
+import { useLanguage } from '../i18n/LanguageContext.jsx';
 
 const StarScene = lazy(() => import('../three/StarScene.jsx'));
 
 export default function ContactPage() {
+  const { t } = useLanguage();
   const { form } = contact;
   // "idle" | "sending" | "sent" | "error"
   const [status, setStatus] = useState('idle');
@@ -33,16 +35,16 @@ export default function ContactPage() {
             <StarScene />
           </Suspense>
         </div>
-        <h1>{contact.title}</h1>
-        <p className="lead">{contact.text}</p>
+        <h1>{t(contact.title)}</h1>
+        <p className="lead">{t(contact.text)}</p>
         <dl className="contact-details">
           <div>
-            <dt>{contact.emailLabel}</dt>
+            <dt>{t(contact.emailLabel)}</dt>
             <dd><a href={`mailto:${settings.email}`}>{settings.email}</a></dd>
           </div>
           <div>
-            <dt>{contact.whatsappLabel}</dt>
-            <dd><a href={whatsappUrl}>{contact.whatsappLink}</a></dd>
+            <dt>{t(contact.whatsappLabel)}</dt>
+            <dd><a href={whatsappUrl}>{t(contact.whatsappLink)}</a></dd>
           </div>
         </dl>
       </div>
@@ -50,41 +52,41 @@ export default function ContactPage() {
       <div className="contact-card">
         {status === 'sent' ? (
           <div className="thanks" role="status">
-            <h2>{contact.thanksTitle}</h2>
-            <p className="muted">{contact.thanksText}</p>
+            <h2>{t(contact.thanksTitle)}</h2>
+            <p className="muted">{t(contact.thanksText)}</p>
             <button type="button" className="button button-outline" onClick={() => setStatus('idle')}>
-              {contact.thanksButton}
+              {t(contact.thanksButton)}
             </button>
           </div>
         ) : (
           <form onSubmit={handleSubmit}>
             <div className="field-row">
               <label>
-                {form.name}
+                {t(form.name)}
                 <input id="name" name="name" type="text" autoComplete="name" required />
               </label>
               <label>
-                {form.email}
+                {t(form.email)}
                 <input id="email" name="email" type="email" autoComplete="email" required />
               </label>
             </div>
             <label>
-              {form.topic}
+              {t(form.topic)}
               <select id="topic" name="topic">
-                {form.topics.map((topic) => <option key={topic}>{topic}</option>)}
+                {form.topics.map((topic) => <option key={topic.en}>{t(topic)}</option>)}
               </select>
             </label>
             <label>
-              {form.message}
+              {t(form.message)}
               <textarea id="message" name="message" rows="6" required />
             </label>
             {status === 'error' && (
-              <p className="form-error" role="alert">{contact.errorText} {settings.email}.</p>
+              <p className="form-error" role="alert">{t(contact.errorText)} {settings.email}.</p>
             )}
             <div className="form-footer">
-              <span className="muted small">{form.note} {settings.email}</span>
+              <span className="muted small">{t(form.note)} {settings.email}</span>
               <button type="submit" className="button button-dark" disabled={status === 'sending'}>
-                {status === 'sending' ? form.sendingButton : form.sendButton}
+                {status === 'sending' ? t(form.sendingButton) : t(form.sendButton)}
               </button>
             </div>
           </form>
