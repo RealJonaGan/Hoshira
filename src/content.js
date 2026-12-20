@@ -34,8 +34,13 @@ export const settings = {
   // Example for a Dutch mobile 06 12345678  ->  '31612345678'
   whatsappNumber: '31600000000', // TODO: real number
 
-  // Contact form messages are delivered here.
+  // Shown on the site as the contact address.
   email: 'info@hoshira.nl',
+
+  // Web3Forms access key for the contact form (from web3forms.com).
+  // Messages go to the email address this key was created with.
+  // This key is meant to be public, so it is fine in this file.
+  contactFormKey: '0a84af02-ab88-44d7-9943-bbad2b4dcac3',
 };
 
 // Built from the number above, no need to change.
@@ -100,7 +105,7 @@ export const statues = {
 
   // Add, remove or reorder statues here.
   items: [
-    { name: { en: 'Realistic portrait sculpture', nl: 'Realistisch portrait sculptuur' }, size: '17 cm', photo: public/images/Hoshira Smiling Stone Bust.png }, // e.g. photo: 'images/statue-1.jpg'
+    { name: { en: 'Realistic portrait sculpture', nl: 'Realistisch portrait sculptuur' }, size: '17 cm', photo: 'images/Hoshira Smiling Stone Bust.png' }, // e.g. photo: 'images/statue-1.jpg'
     { name: { en: 'Statue name', nl: 'Naam van het beeld' }, size: '00 cm', photo: null },
     { name: { en: 'Statue name', nl: 'Naam van het beeld' }, size: '00 cm', photo: null },
   ],

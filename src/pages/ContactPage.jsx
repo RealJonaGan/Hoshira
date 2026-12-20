@@ -76,6 +76,8 @@ export default function ContactPage() {
                 {form.topics.map((topic) => <option key={topic.en}>{t(topic)}</option>)}
               </select>
             </label>
+            {/* Spam trap: hidden from people, bots fill it in and get ignored */}
+            <input type="checkbox" name="botcheck" className="spam-trap" tabIndex="-1" autoComplete="off" aria-hidden="true" />
             <label>
               {t(form.message)}
               <textarea id="message" name="message" rows="6" required />
