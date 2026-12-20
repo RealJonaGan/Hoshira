@@ -277,6 +277,7 @@ a:hover { color: #4e3125; }
 .contact-card textarea { resize: vertical; }
 .contact-card input:focus, .contact-card select:focus, .contact-card textarea:focus { outline: none; border-color: var(--umber); background: #fff; }
 .form-footer { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+.spam-trap { display: none; }
 .form-error { color: #8a3b24; font-size: 14px; }
 .thanks { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; padding-block: 32px; }
 
