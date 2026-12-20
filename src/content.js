@@ -100,7 +100,7 @@ export const statues = {
 
   // Add, remove or reorder statues here.
   items: [
-    { name: { en: 'Statue name', nl: 'Naam van het beeld' }, size: '00 cm', photo: null }, // e.g. photo: 'images/statue-1.jpg'
+    { name: { en: 'Realistic portrait sculpture', nl: 'Realistisch portrait sculptuur' }, size: '17 cm', photo: public/images/Hoshira Smiling Stone Bust.png }, // e.g. photo: 'images/statue-1.jpg'
     { name: { en: 'Statue name', nl: 'Naam van het beeld' }, size: '00 cm', photo: null },
     { name: { en: 'Statue name', nl: 'Naam van het beeld' }, size: '00 cm', photo: null },
   ],
