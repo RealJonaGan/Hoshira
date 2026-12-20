@@ -32,7 +32,7 @@ export const settings = {
 
   // International format, digits only: no +, no spaces, no leading 0.
   // Example for a Dutch mobile 06 12345678  ->  '31612345678'
-  whatsappNumber: '31600000000', // TODO: real number
+  whatsappNumber: '+31613434347', // TODO: real number
 
   // Shown on the site as the contact address.
   email: 'info@hoshira.nl',
