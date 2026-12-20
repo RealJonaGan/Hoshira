@@ -105,7 +105,7 @@ export const statues = {
 
   // Add, remove or reorder statues here.
   items: [
-    { name: { en: 'Realistic portrait sculpture', nl: 'Realistisch portrait sculptuur' }, size: '17 cm', photo: 'images/Hoshira Smiling Stone Bust.png' }, // e.g. photo: 'images/statue-1.jpg'
+    { name: { en: 'Realistic portrait sculpture', nl: 'Realistisch portrait sculptuur' }, size: '17 cm', photo: 'images/hoshira-smiling-stone-bust.jpg' }, // e.g. photo: 'images/statue-1.jpg'
     { name: { en: 'Statue name', nl: 'Naam van het beeld' }, size: '00 cm', photo: null },
     { name: { en: 'Statue name', nl: 'Naam van het beeld' }, size: '00 cm', photo: null },
   ],
@@ -148,7 +148,7 @@ export const about = {
     en: 'I’m the designer behind Hoshira. I shape every statue myself, from the first sketch to the finished model, and keep adjusting it until the proportions feel right. Hoshira is where I make the kind of objects I’d want on my own shelf: simple figures, made with patience.',
     nl: 'Ik ben de ontwerper achter Hoshira. Ik vorm elk beeld zelf, van de eerste schets tot het afgewerkte model, en blijf schaven tot de verhoudingen goed voelen. Bij Hoshira maak ik de objecten die ik zelf op mijn plank zou willen: eenvoudige figuren, met geduld gemaakt.',
   },
-  photo: null, // e.g. 'images/setareh.jpg'
+  photo: null, // e.g. 'images/setareh.jpg'  (file names: lowercase, no spaces, use - instead)
   photoAlt: { en: 'Portrait of Setareh', nl: 'Portret van Setareh' },
   photoPlaceholder: { en: 'Portrait', nl: 'Portret' },
 };
