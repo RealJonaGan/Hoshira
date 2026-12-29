@@ -1,5 +1,6 @@
 /* © 2026 Hoshira. All rights reserved. See LICENSE. */
 import { useLanguage } from '../i18n/LanguageContext.jsx';
+import DeliveryOptions from './DeliveryOptions.jsx';
 import RichText from './RichText.jsx';
 
 /** The headings and texts of a text page, such as returns or privacy. */
@@ -10,6 +11,7 @@ export default function TextSections({ sections }) {
     <section key={section.title.en}>
       <h2>{t(section.title)}</h2>
       <SectionText text={t(section.text)} />
+      {section.showDeliveryOptions && <DeliveryOptions />}
     </section>
   ));
 }

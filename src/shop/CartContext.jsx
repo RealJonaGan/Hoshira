@@ -1,6 +1,7 @@
 /* © 2026 Hoshira. All rights reserved. See LICENSE. */
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import { findDiscount, findProduct, getLines, getTotals, MAX_QUANTITY } from './cartMath.js';
+import { delivery } from '../content.js';
+import { findDeliveryOption, findDiscount, findProduct, getLines, getTotals, MAX_QUANTITY } from './cartMath.js';
 
 /**
  * Remembers what is in the cart, also after closing the browser.
@@ -9,7 +10,7 @@ import { findDiscount, findProduct, getLines, getTotals, MAX_QUANTITY } from './
  */
 
 const STORAGE_KEY = 'hoshira-cart';
-const EMPTY_CART = { quantities: {}, code: '' };
+const EMPTY_CART = { quantities: {}, code: '', deliveryId: '' };
 
 const limit = (quantity) => Math.min(Math.max(quantity, 1), MAX_QUANTITY);
 
@@ -20,7 +21,7 @@ function readSavedCart() {
     for (const [id, quantity] of Object.entries(saved?.quantities ?? {})) {
       if (Number.isInteger(quantity) && quantity > 0) quantities[id] = limit(quantity);
     }
-    return { quantities, code: typeof saved?.code === 'string' ? saved.code : '' };
+    return { quantities, code: String(saved?.code ?? ''), deliveryId: String(saved?.deliveryId ?? '') };
   } catch {
     return EMPTY_CART; // nothing saved, or storage not available
   }
@@ -44,11 +45,14 @@ export function CartProvider({ children }) {
   const value = useMemo(() => {
     const lines = getLines(cart.quantities);
     const discount = findDiscount(cart.code);
+    // Nothing chosen yet, or the option was removed from content.js: use the first one.
+    const deliveryOption = findDeliveryOption(cart.deliveryId) ?? delivery.options[0];
 
     return {
       lines,
       discount,
-      totals: getTotals(lines, discount),
+      deliveryOption,
+      totals: getTotals(lines, discount, deliveryOption),
       count: lines.reduce((sum, line) => sum + line.quantity, 0),
       justAdded,
       hideAddedMessage: () => setJustAdded(null),
@@ -76,6 +80,7 @@ export function CartProvider({ children }) {
         if (found) setCart((old) => ({ ...old, code: found.code }));
         return Boolean(found);
       },
+      chooseDelivery: (id) => setCart((old) => ({ ...old, deliveryId: id })),
       removeCode: () => setCart((old) => ({ ...old, code: '' })),
       emptyCart: () => setCart(EMPTY_CART),
     };

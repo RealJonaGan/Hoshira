@@ -9,7 +9,7 @@ import { useCart } from '../shop/CartContext.jsx';
 /** The last step: name, email and a button that sends the order request. */
 export default function OrderForm({ onSent }) {
   const { language, t } = useLanguage();
-  const { lines, discount } = useCart();
+  const { lines, discount, deliveryOption } = useCart();
   const { order } = cart;
   // "idle" | "sending" | "error"
   const [status, setStatus] = useState('idle');
@@ -20,7 +20,7 @@ export default function OrderForm({ onSent }) {
 
     setStatus('sending');
     try {
-      const result = await sendOrder({ customer, lines, discount, language });
+      const result = await sendOrder({ customer, lines, discount, deliveryOption, language });
       if (result.ok) onSent();
       else setStatus('error');
     } catch {
