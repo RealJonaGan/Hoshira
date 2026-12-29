@@ -11,6 +11,7 @@ import CartPage from './pages/CartPage.jsx';
 import ReturnsPage from './pages/ReturnsPage.jsx';
 import WithdrawalPage from './pages/WithdrawalPage.jsx';
 import PrivacyPage from './pages/PrivacyPage.jsx';
+import CompanyPage from './pages/CompanyPage.jsx';
 import ContactPage from './pages/ContactPage.jsx';
 import { useHashRoute } from './hooks/useHashRoute.js';
 
@@ -21,6 +22,7 @@ const pages = {
   returns: ReturnsPage,
   withdraw: WithdrawalPage,
   privacy: PrivacyPage,
+  'about-company': CompanyPage,
   contact: ContactPage,
 };
 
