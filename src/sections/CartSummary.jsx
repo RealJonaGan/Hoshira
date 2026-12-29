@@ -4,10 +4,11 @@ import Price from '../components/Price.jsx';
 import RichText from '../components/RichText.jsx';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 import { useCart } from '../shop/CartContext.jsx';
+import DeliveryChoice from './DeliveryChoice.jsx';
 import DiscountCode from './DiscountCode.jsx';
 import OrderForm from './OrderForm.jsx';
 
-/** Discount code, totals and the order form. */
+/** Delivery, discount code, totals and the order form. */
 export default function CartSummary({ onSent }) {
   const { t } = useLanguage();
   const { discount, totals } = useCart();
@@ -15,6 +16,7 @@ export default function CartSummary({ onSent }) {
   return (
     <aside className="cart-summary">
       <h2>{t(cart.summaryTitle)}</h2>
+      <DeliveryChoice />
       <DiscountCode />
 
       <dl className="cart-totals">

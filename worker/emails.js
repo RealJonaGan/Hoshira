@@ -1,6 +1,6 @@
 /* © 2026 Hoshira. All rights reserved. See LICENSE. */
 import { settings, withdrawal } from '../src/content.js';
-import { findDiscount, formatCents, getLines, getTotals, MAX_QUANTITY } from '../src/shop/cartMath.js';
+import { findDeliveryOption, findDiscount, formatCents, getLines, getTotals, MAX_QUANTITY } from '../src/shop/cartMath.js';
 import { FormError, readEmail, readLanguage, readLine, readText } from './fields.js';
 
 /**
@@ -37,7 +37,10 @@ export function orderEmails(data) {
   // Prices and discount come from content.js, never from the browser.
   const lines = getLines(readQuantities(data));
   const discount = findDiscount(readText(data, 'code', 50, { required: false }));
-  const totals = getTotals(lines, discount);
+  const deliveryOption = findDeliveryOption(readText(data, 'delivery', 50));
+  if (!deliveryOption) throw new FormError('this delivery option does not exist');
+
+  const totals = getTotals(lines, discount, deliveryOption);
   if (!totals.canOrder) throw new FormError('this order is not possible');
 
   const euro = (cents) => formatCents(cents, 'nl');
@@ -49,7 +52,7 @@ export function orderEmails(data) {
     '',
     `Subtotaal: ${euro(totals.subtotal)}`,
     ...(discount ? [`Korting ${discount.code} (${discount.percent}%): -${euro(totals.discountAmount)}`] : []),
-    `Verzending: ${euro(totals.shipping)}`,
+    `${deliveryOption.name.nl}: ${euro(totals.shipping)}`,
     `Totaal: ${euro(totals.total)}`,
     '',
     `Opmerking: ${note || 'geen'}`,

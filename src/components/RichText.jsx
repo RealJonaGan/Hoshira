@@ -7,9 +7,10 @@ import Price from './Price.jsx';
 
 /**
  * Shows a text from content.js and replaces the words between { } with
- * facts and links, for example {email} or {shippingCost}.
+ * facts and links, for example {email} or {deliveryArea}.
+ * "values" adds words that only this one text needs.
  */
-export default function RichText({ text }) {
+export default function RichText({ text, values }) {
   const { t } = useLanguage();
   const { labels } = returns;
 
@@ -24,14 +25,9 @@ export default function RichText({ text }) {
     companyName: <FillIn value={company.legalName} label={labels.companyName} />,
     companyAddress: <FillIn value={company.address} label={labels.companyAddress} />,
     deliveryArea: <FillIn value={delivery.area} label={labels.deliveryArea} />,
-    deliveryTime: <FillIn value={delivery.time} label={labels.deliveryTime} />,
+    freeFrom: <Price cents={toCents(delivery.freeFrom ?? 0)} />,
     messageRetention: <FillIn value={privacyFacts.messageRetention} label={labels.messageRetention} />,
-    shippingCost:
-      delivery.shippingCost === null ? (
-        <FillIn value={null} label={labels.shippingCost} />
-      ) : (
-        <Price cents={toCents(delivery.shippingCost)} />
-      ),
+    ...values,
   };
 
   // "Mail {email} now" -> ["Mail ", "email", " now"]: every second part is a word between { }

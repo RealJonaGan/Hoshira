@@ -27,8 +27,11 @@ and write `'images/statue-moon.jpg'` at the right `photo:` line in `src/content.
 
 ## Shop and cart
 
-- Products, prices, shipping cost and discount codes are near the top of `src/content.js`.
-- A price or shipping cost that is still `null` shows as a marked `€ 00,00`. Customers
+- Products, prices, delivery options and discount codes are near the top of `src/content.js`.
+- The delivery drop-down menu in the cart shows `delivery.options`: each option has its
+  own name, cost and delivery time.
+- Delivery is free from the amount in `delivery.freeFrom`, counted after the discount.
+- A price or delivery cost that is still `null` shows as a marked `€ 00,00`. Customers
   can fill the cart, but can only send an order when both are filled in.
 - An order arrives by email, like the contact form. No online payment yet. To add it,
   start in `worker/` and `src/services/checkout.js`.
@@ -76,10 +79,10 @@ src/
 
 ## Still to do
 
-- Everything that is still `null` in `src/content.js`: prices, shipping cost, delivery
-  area and time, company details, how long you keep messages, material and description of each product
+- Everything that is still `null` in `src/content.js`: prices, cost and time of
+  the delivery options, company details, how long you keep messages, material and description of each product
 - Names, sizes and photos of the other statues in `src/content.js`
-- Replace the discount code `TEST10` in `src/content.js`
+- The second delivery option in `src/content.js`: fill it in or remove it
 
 ## Copyright
 

@@ -25,7 +25,7 @@
  *  STILL TO FILL IN
  *  Search for  null  in this file. Prices, company details and other facts that
  *  are still null show up on the site as a marked  [fill in: ...]  text.
- *  Customers can only send an order once the prices and shipping cost are set.
+ *  Customers can only send an order once the prices and the cost of the chosen delivery option are set.
  * ============================================================================
  */
 
@@ -81,7 +81,7 @@ export const products = [
     name: { en: 'Realistic portrait sculpture', nl: 'Realistisch portrait sculptuur' },
     size: '17 cm',
     photo: 'images/hoshira-smiling-stone-bust.jpg',
-    price: null,
+    price: 90.00,
     material: null, // e.g. { en: 'Stone-look PLA', nl: 'PLA met steenlook' }
     description: null, // e.g. { en: 'A few lines...', nl: 'Een paar regels...' }
   },
@@ -109,16 +109,38 @@ export const products = [
 // Delivery and discount codes
 // ---------------------------------------------------------------------------
 export const delivery = {
-  shippingCost: null, // in euros per order, e.g. 4.95. Use 0 for free shipping.
-  area: null, // e.g. { en: 'the Netherlands', nl: 'Nederland' }
-  time: null, // e.g. { en: '5 to 8 working days', nl: '5 tot 8 werkdagen' }
+  area: { en: 'the Netherlands', nl: 'Nederland' },
+
+  // Every delivery option is free when the products cost this much or more,
+  // after the discount. In euros. Use null for no free delivery.
+  freeFrom: 50,
+
+  // The drop-down menu in the cart. Add, remove or reorder options here.
+  // The first one is chosen when a customer opens the cart.
+  //   id    a short unique name, never shown. Lowercase letters, numbers and - only.
+  //   cost  in euros per order, with a point: 4.95. Use 0 for free.
+  //   time  e.g. { en: '5 to 8 working days', nl: '5 tot 8 werkdagen' }
+  options: [
+    {
+      id: 'netherlands',
+      name: { en: 'Delivery in the Netherlands', nl: 'Bezorging in Nederland' },
+      cost: 4.95,
+      time: null,
+    },
+    {
+      id: 'option-2',
+      name: { en: 'Delivery in Belgium', nl: 'Bezorging in Belgie' }, // TODO: fill in, or remove this option
+      cost: 4.95,
+      time: null,
+    },
+  ],
 };
 
 // The discount is taken off the products, not off the shipping cost.
 // These codes are part of the public website, so a curious visitor can find
 // them. Do not use this list for secret codes.
 export const discountCodes = [
-  { code: 'TEST10', percent: 10 }, // TODO: replace with a real code, or remove this line
+  { code: 'Welkom20', percent: 20 }, // TODO: replace with a real code, or remove this line
 ];
 
 // ---------------------------------------------------------------------------
@@ -308,7 +330,7 @@ export const shop = {
   price: { en: 'price', nl: 'prijs' },
   material: { en: 'Material', nl: 'Materiaal' },
   description: { en: 'description', nl: 'beschrijving' },
-  deliveryTime: { en: 'Delivery time', nl: 'Levertijd' },
+  delivery: { en: 'Delivery', nl: 'Bezorging' },
   quantity: { en: 'Quantity', nl: 'Aantal' },
   less: { en: 'One less', nl: 'Eén minder' },
   more: { en: 'One more', nl: 'Eén meer' },
@@ -335,11 +357,18 @@ export const cart = {
   summaryTitle: { en: 'Summary', nl: 'Overzicht' },
   subtotal: { en: 'Products', nl: 'Producten' },
   discount: { en: 'Discount', nl: 'Korting' },
-  shipping: { en: 'Shipping', nl: 'Verzending' },
-  shippingCost: { en: 'shipping cost', nl: 'verzendkosten' },
+  shipping: { en: 'Delivery', nl: 'Bezorging' },
+  freeShipping: { en: 'free', nl: 'gratis' },
+  freeFrom: { en: 'Free delivery from {freeFrom}.', nl: 'Gratis bezorging vanaf {freeFrom}.' },
+  freeMissing: {
+    en: 'Add {missing} more for free delivery.',
+    nl: 'Nog {missing} en je bezorging is gratis.',
+  },
+  freeReached: { en: 'Your delivery is free.', nl: 'Je bezorging is gratis.' },
   total: { en: 'Total', nl: 'Totaal' },
   vatNote: { en: 'Including VAT', nl: 'Inclusief btw' }, // TODO: check that your prices include VAT
 
+  deliveryLabel: { en: 'How would you like to receive it?', nl: 'Hoe wil je het ontvangen?' },
   codeLabel: { en: 'Discount code', nl: 'Kortingscode' },
   codeButton: { en: 'Apply', nl: 'Toepassen' },
   codeError: {
@@ -379,12 +408,13 @@ export const cart = {
 // Delivery and returns page
 // ---------------------------------------------------------------------------
 // Words between { } are filled in automatically, so a fact lives in one place:
-//   {shippingCost} {deliveryArea} {deliveryTime}  from  delivery  above
+//   {deliveryArea} {freeFrom}                     from  delivery  above
 //   {companyName} {companyAddress}                from  company   above
 //   {messageRetention}                            from  privacyFacts  above
 //   {email} {contact} {returns} {privacy} {withdraw} {consuwijzer}
 //   {privacyAuthority}                            become links
 // Start a line with "- " to make it a bullet point.
+// showDeliveryOptions: true  adds the list of delivery options under the text.
 export const returns = {
   title: { en: 'Delivery and returns', nl: 'Levering en retour' },
   updated: { en: 'Updated on 29 December 2026.', nl: 'Bijgewerkt op 29 december 2026.' },
@@ -392,9 +422,10 @@ export const returns = {
     {
       title: { en: 'Delivery', nl: 'Levering' },
       text: {
-        en: `We deliver in {deliveryArea}. Shipping costs {shippingCost} per order. Making and sending your order takes {deliveryTime}. We always deliver within 30 days, unless we agree on something else together.`,
-        nl: `We leveren in {deliveryArea}. Verzending kost {shippingCost} per bestelling. Het maken en versturen van je bestelling duurt {deliveryTime}. We leveren in elk geval binnen 30 dagen, tenzij we samen iets anders afspreken.`,
+        en: `We deliver in {deliveryArea}. We always deliver within 30 days, unless we agree on something else together. You choose one of these options in your cart, with the cost per order and the delivery time:`,
+        nl: `We leveren in {deliveryArea}. We leveren in elk geval binnen 30 dagen, tenzij we samen iets anders afspreken. In je winkelwagen kies je een van deze opties, met de kosten per bestelling en de levertijd:`,
       },
+      showDeliveryOptions: true,
     },
     {
       title: { en: '14 days to change your mind', nl: '14 dagen bedenktijd' },
@@ -454,7 +485,7 @@ export const returns = {
     companyAddress: { en: 'Address', nl: 'Adres' },
     kvkNumber: { en: 'KvK number', nl: 'KvK-nummer' },
     vatNumber: { en: 'VAT number', nl: 'Btw-id' },
-    shippingCost: { en: 'Shipping cost', nl: 'Verzendkosten' },
+    deliveryCost: { en: 'Delivery cost', nl: 'Bezorgkosten' },
     deliveryArea: { en: 'Delivery area', nl: 'Bezorggebied' },
     deliveryTime: { en: 'Delivery time', nl: 'Levertijd' },
     messageRetention: { en: 'Retention period', nl: 'Bewaartermijn' },

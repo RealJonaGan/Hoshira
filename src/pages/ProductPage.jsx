@@ -1,6 +1,7 @@
 /* © 2026 Hoshira. All rights reserved. See LICENSE. */
 import { useState } from 'react';
-import { delivery, shop, statues, whatsappUrl } from '../content.js';
+import { shop, statues, whatsappUrl } from '../content.js';
+import DeliveryOptions from '../components/DeliveryOptions.jsx';
 import FillIn from '../components/FillIn.jsx';
 import Photo from '../components/Photo.jsx';
 import Price from '../components/Price.jsx';
@@ -38,8 +39,8 @@ export default function ProductPage({ detail }) {
           <dd>{t(product.size)}</dd>
           <dt>{t(shop.material)}</dt>
           <dd><FillIn value={product.material} label={shop.material} /></dd>
-          <dt>{t(shop.deliveryTime)}</dt>
-          <dd><FillIn value={delivery.time} label={shop.deliveryTime} /></dd>
+          <dt>{t(shop.delivery)}</dt>
+          <dd><DeliveryOptions /></dd>
         </dl>
 
         <div className="button-row">

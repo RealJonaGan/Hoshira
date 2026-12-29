@@ -35,6 +35,9 @@
 .stepper button:hover:not(:disabled) { color: var(--clay); }
 .stepper button:disabled { opacity: 0.35; cursor: default; }
 
+/* The list of delivery options (product page, returns page) */
+.delivery-options { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+
 /* The bag in the header */
 .cart-link { position: relative; display: grid; place-items: center; width: 44px; height: 44px; color: var(--umber); border-radius: 50%; }
 .cart-link[aria-current='page'] { color: var(--clay); }
@@ -87,7 +90,9 @@
 
 .cart-summary { background: var(--paper); padding: clamp(24px, 4vw, 32px); display: flex; flex-direction: column; gap: 18px; }
 .cart-summary h2 { font-size: 34px; }
-.cart-summary input, .cart-summary textarea { width: 100%; }
+.cart-summary input, .cart-summary select, .cart-summary textarea { width: 100%; }
+.delivery-choice { display: flex; flex-direction: column; gap: 8px; }
+.free-delivery { color: var(--clay); font-weight: 500; }
 .code-form { display: flex; flex-direction: column; gap: 8px; }
 .code-field { display: flex; gap: 10px; }
 .code-field input { flex: 1; min-width: 0; }
@@ -117,6 +122,7 @@
 .text-page h2 { font-size: 30px; margin-bottom: 10px; }
 .text-page p, .text-page li { color: var(--text-soft); line-height: 1.7; }
 .text-page ul { margin: 0; padding-left: 20px; }
+.text-page p + ul { margin-top: 10px; list-style: disc; }
 
 /* The withdrawal form, and the confirmation after sending it */
 .text-page .form-card { margin-top: 32px; background: var(--paper); padding: clamp(24px, 5vw, 40px); }
