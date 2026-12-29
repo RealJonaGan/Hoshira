@@ -3,3 +3,8 @@ node_modules
 .dev.vars
 dist
 .DS_Store
+
+# Design files: kept on the computer, not on GitHub
+*.pptx
+Hoshira-fonts
+Hoshira-fonts.zip
