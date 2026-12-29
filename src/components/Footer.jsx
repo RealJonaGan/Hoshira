@@ -16,6 +16,9 @@ export default function Footer() {
       <div className="footer-links">
         <a href={`mailto:${settings.email}`}>{settings.email}</a>
         <a href={whatsappUrl}>{t(footer.whatsappLink)}</a>
+        <a href="#returns">{t(footer.returnsLink)}</a>
+        <a href="#withdraw">{t(footer.withdrawLink)}</a>
+        <a href="#privacy">{t(footer.privacyLink)}</a>
         <a href="#contact">{t(footer.contactFormLink)}</a>
       </div>
     </footer>

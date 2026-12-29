@@ -3,7 +3,7 @@
    Hoshira – global styles
    1. Colours and fonts   2. Base   3. Layout helpers   4. Header & footer
    5. Buttons             6. Home sections               7. Contact page
-   8. Motion
+   8. Motion              (shop, cart and text pages: see shop.css)
    ========================================================================== */
 
 /* 1. Colours and fonts ---------------------------------------------------- */
@@ -264,8 +264,8 @@ a:hover { color: #4e3125; }
 .contact-card { flex: 1 1 460px; background: var(--paper); padding: clamp(24px, 5vw, 48px); }
 .contact-card form { display: flex; flex-direction: column; gap: 22px; }
 .field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 22px; }
-.contact-card label { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; }
-.contact-card input, .contact-card select, .contact-card textarea {
+:is(.contact-card, .cart-summary, .form-card) label { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; }
+:is(.contact-card, .cart-summary, .form-card) input, :is(.contact-card, .cart-summary, .form-card) select, :is(.contact-card, .cart-summary, .form-card) textarea {
   font: 16px/1.5 var(--font-body);
   color: var(--umber);
   background: #fffdf9;
@@ -274,8 +274,8 @@ a:hover { color: #4e3125; }
   padding: 12px 14px;
   min-height: 48px;
 }
-.contact-card textarea { resize: vertical; }
-.contact-card input:focus, .contact-card select:focus, .contact-card textarea:focus { outline: none; border-color: var(--umber); background: #fff; }
+:is(.contact-card, .cart-summary, .form-card) textarea { resize: vertical; }
+:is(.contact-card, .cart-summary, .form-card) input:focus, :is(.contact-card, .cart-summary, .form-card) select:focus, :is(.contact-card, .cart-summary, .form-card) textarea:focus { outline: none; border-color: var(--umber); background: #fff; }
 .form-footer { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
 .spam-trap { display: none; }
 .form-error { color: #8a3b24; font-size: 14px; }

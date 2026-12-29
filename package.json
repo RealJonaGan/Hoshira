@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "npm run build && wrangler dev"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
@@ -17,7 +17,8 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.3.1",
-    "vite": "^8.4.4"
+    "vite": "^8.4.4",
+    "wrangler": "^4.177.0"
   },
   "license": "UNLICENSED",
   "author": "Hoshira"

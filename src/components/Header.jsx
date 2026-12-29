@@ -2,6 +2,7 @@
 import { common, navigation, settings } from '../content.js';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 import { StarIcon } from './Icons.jsx';
+import CartLink from './CartLink.jsx';
 import LanguageSwitcher from './LanguageSwitcher.jsx';
 
 export default function Header({ current }) {
@@ -24,6 +25,7 @@ export default function Header({ current }) {
           </a>
         ))}
       </nav>
+      <CartLink isCurrent={current === 'cart'} />
       <LanguageSwitcher />
     </header>
   );
