@@ -22,3 +22,12 @@ export function WhatsAppIcon({ size = 20 }) {
     </svg>
   );
 }
+
+export function BagIcon({ size = 22 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <path d="M5 8h14l1 12H4z" />
+      <path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5" />
+    </svg>
+  );
+}
