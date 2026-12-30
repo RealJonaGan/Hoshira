@@ -1,6 +1,7 @@
 /* © 2026 Hoshira. All rights reserved. See LICENSE. */
 import { lazy, Suspense, useState } from 'react';
 import { contact, settings, whatsappUrl } from '../content.js';
+import FormField from '../components/FormField.jsx';
 import { sendContactForm } from '../services/contactForm.js';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 
@@ -61,14 +62,8 @@ export default function ContactPage() {
         ) : (
           <form onSubmit={handleSubmit}>
             <div className="field-row">
-              <label>
-                {t(form.name)}
-                <input id="name" name="name" type="text" autoComplete="name" required />
-              </label>
-              <label>
-                {t(form.email)}
-                <input id="email" name="email" type="email" autoComplete="email" required />
-              </label>
+              <FormField name="name" label={form.name} autoComplete="name" required />
+              <FormField name="email" type="email" label={form.email} autoComplete="email" required />
             </div>
             <label>
               {t(form.topic)}
@@ -78,10 +73,7 @@ export default function ContactPage() {
             </label>
             {/* Spam trap: hidden from people, bots fill it in and get ignored */}
             <input type="checkbox" name="botcheck" className="spam-trap" tabIndex="-1" autoComplete="off" aria-hidden="true" />
-            <label>
-              {t(form.message)}
-              <textarea id="message" name="message" rows="6" required />
-            </label>
+            <FormField name="message" label={form.message} rows={6} required />
             {status === 'error' && (
               <p className="form-error" role="alert">{t(contact.errorText)} {settings.email}.</p>
             )}

@@ -1,5 +1,6 @@
 /* © 2026 Hoshira. All rights reserved. See LICENSE. */
-import { company, delivery, privacyFacts, returns, settings } from '../content.js';
+import { company, companyPage } from '../aboutCompany.js';
+import { delivery, privacyFacts, returns, settings } from '../content.js';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 import { toCents } from '../shop/cartMath.js';
 import FillIn from './FillIn.jsx';
@@ -22,8 +23,8 @@ export default function RichText({ text, values }) {
     withdraw: <a href="#withdraw">{t(returns.withdrawLinkText)}</a>,
     privacyAuthority: <a href="https://www.autoriteitpersoonsgegevens.nl">Autoriteit Persoonsgegevens</a>,
     consuwijzer: <a href="https://www.consuwijzer.nl">ConsuWijzer</a>,
-    companyName: <FillIn value={company.legalName} label={labels.companyName} />,
-    companyAddress: <FillIn value={company.address} label={labels.companyAddress} />,
+    companyName: <FillIn value={company.legalName} label={companyPage.labels.legalName} />,
+    companyAddress: <FillIn value={company.address} label={companyPage.labels.address} />,
     deliveryArea: <FillIn value={delivery.area} label={labels.deliveryArea} />,
     freeFrom: <Price cents={toCents(delivery.freeFrom ?? 0)} />,
     messageRetention: <FillIn value={privacyFacts.messageRetention} label={labels.messageRetention} />,

@@ -15,6 +15,7 @@ npm run build   # makes the final site in the dist/ folder
 ## Changing texts, photos or the WhatsApp number
 
 Everything you see on the site is in **one file: `src/content.js`**.
+Only the company details (name, address, KvK, VAT) have their own file: `src/aboutCompany.js`.
 Open it, change the words between the quotes, save, and the site updates.
 
 The site is in **English and Dutch**. Every text has both versions side by side,
@@ -62,8 +63,10 @@ worker/               The small server on Cloudflare: checks forms, sends emails
 wrangler.jsonc        Settings for Cloudflare
 src/
   content.js          ALL texts, photos, WhatsApp number and email (edit here)
+  aboutCompany.js     Company details (edit here)
+  formLimits.js       The most characters for each form field (edit here)
   App.jsx             Picks the page: home, #shop, #product/..., #cart, #returns,
-                      #withdraw, #privacy, #contact
+                      #withdraw, #privacy, #about-company, #contact
   i18n/               Remembers the chosen language (English / Dutch)
   pages/              One file per page
   shop/               The cart: remembers products, counts totals and discount
@@ -80,9 +83,9 @@ src/
 ## Still to do
 
 - Everything that is still `null` in `src/content.js`: prices, cost and time of
-  the delivery options, company details, how long you keep messages, material and description of each product
+  the delivery options, how long you keep messages, material and description of each product
 - Names, sizes and photos of the other statues in `src/content.js`
-- The second delivery option in `src/content.js`: fill it in or remove it
+- The company details in `src/aboutCompany.js`
 
 ## Copyright
 

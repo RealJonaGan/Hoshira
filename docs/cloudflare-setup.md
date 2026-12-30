@@ -11,7 +11,7 @@ the same domain settings. Copy the email records exactly, or mail stops arriving
 1. **Do this first:** on GitHub, open the repository > **Actions** > **Deploy website** >
    the **...** button > **Disable workflow**. Otherwise the new code replaces your current
    website too early, and its contact form stops working.
-2. In `src/content.js`, fill in what is still `null`. It must be done before step 7.
+2. In `src/content.js` and `src/aboutCompany.js`, fill in what is still `null`. It must be done before step 7.
 3. In Terminal:
 
    ```bash
@@ -72,8 +72,10 @@ of every record: A, AAAA, CNAME, MX, TXT, SPF and DKIM.
 
 1. Make a free account on [resend.com](https://resend.com) (100 emails a day).
 2. **Domains** > add `hoshira.nl`. If it asks for a region, choose Ireland (EU).
-3. Choose **Sign in to Cloudflare**, so the records are added for you. They use the names
-   `send` and `resend._domainkey`, so your own email settings stay as they are.
+3. Choose **Sign in to Cloudflare**, so the records are added for you. Doing it by hand?
+   Copy every record exactly as Resend shows it, for example a TXT record
+   `resend._domainkey` and CNAME records `rsend` and `send`. Set the CNAME records to
+   **DNS only** (grey cloud). Don't change your own MX and SPF records.
 4. **API Keys** > create a key with only **sending access**. Copy it.
 5. In Cloudflare: **Workers & Pages** > `hoshira` > **Settings** > **Variables and
    Secrets** > add a **Secret** named `RESEND_API_KEY` and paste the key.

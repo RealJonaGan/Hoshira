@@ -13,7 +13,7 @@ const forms = {
   '/api/withdrawal': withdrawalEmails,
 };
 
-const MAX_BODY_LENGTH = 20_000;
+const MAX_BODY_LENGTH = 10_000;
 
 const reply = (status, body) => Response.json(body, { status });
 
@@ -33,6 +33,8 @@ export default {
     if (!success) return reply(429, { ok: false });
 
     try {
+      // Refuse something huge before reading it.
+      if (Number(request.headers.get('Content-Length')) > MAX_BODY_LENGTH) return reply(413, { ok: false });
       const body = await request.text();
       if (body.length > MAX_BODY_LENGTH) return reply(413, { ok: false });
 

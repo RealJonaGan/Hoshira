@@ -6,9 +6,8 @@ import { useLanguage } from '../i18n/LanguageContext.jsx';
 export default function FillIn({ value, label }) {
   const { t } = useLanguage();
   if (value !== null && value !== undefined) return t(value);
-  return (
-    <mark className="fill-in">
-      [{t(common.fillIn)}: {t(label).toLowerCase()}]
-    </mark>
-  );
+
+  // Without a label it says "[fill in]", so a missing label can't break the page.
+  const name = t(label)?.toLowerCase();
+  return <mark className="fill-in">[{t(common.fillIn)}{name && `: ${name}`}]</mark>;
 }

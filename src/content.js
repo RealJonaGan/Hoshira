@@ -3,8 +3,8 @@
  * ============================================================================
  *  HOSHIRA – ALL WEBSITE CONTENT
  * ============================================================================
- *  This is the only file you need to edit to change texts, photos,
- *  the WhatsApp number or the email address. The rest of the code reads
+ *  This is the file to edit to change texts, photos, the WhatsApp number
+ *  or the email address. Company details are in aboutCompany.js. The rest of the code reads
  *  everything from here.
  *
  *  LANGUAGES
@@ -23,7 +23,7 @@
  *  Leave a photo as null to show a soft placeholder instead.
  *
  *  STILL TO FILL IN
- *  Search for  null  in this file. Prices, company details and other facts that
+ *  Search for  null  in this file. Prices, delivery times and other facts that
  *  are still null show up on the site as a marked  [fill in: ...]  text.
  *  Customers can only send an order once the prices and the cost of the chosen delivery option are set.
  * ============================================================================
@@ -35,9 +35,10 @@
 export const settings = {
   brandName: 'Hoshira',
 
+  // Your phone number: for WhatsApp, and shown on the company page.
   // International format, digits only: no +, no spaces, no leading 0.
   // Example for a Dutch mobile 06 12345678  ->  '31612345678'
-  whatsappNumber: '31613434347', // TODO: real number
+  whatsappNumber: '31617778884',
 
   // Shown on the site as the contact address.
   email: 'info@hoshira.nl',
@@ -49,16 +50,9 @@ export const settings = {
 
 // Built from the number above, no need to change.
 export const whatsappUrl = `https://wa.me/${settings.whatsappNumber}`;
-
-// ---------------------------------------------------------------------------
-// Company details (used on the delivery and returns page)
-// ---------------------------------------------------------------------------
-export const company = {
-  legalName: null, // e.g. 'Hoshira B.V.'
-  address: null, // e.g. 'Street 1, 1234 AB City'. Returned statues are sent here.
-  kvkNumber: null, // Chamber of Commerce number, e.g. '12345678'
-  vatNumber: null, // e.g. 'NL123456789B01'
-};
+export const phoneUrl = `tel:+${settings.whatsappNumber}`;
+// '31612345678' -> '+31 6 12345678'
+export const phoneText = `+${settings.whatsappNumber.replace(/^316/, '31 6 ')}`;
 
 // ---------------------------------------------------------------------------
 // Privacy facts (used on the privacy page)
@@ -82,34 +76,35 @@ export const products = [
     size: '17 cm',
     photo: 'images/hoshira-smiling-stone-bust.jpg',
     price: 90.00,
-    material: null, // e.g. { en: 'Stone-look PLA', nl: 'PLA met steenlook' }
+    material: 'PLA met steen structuur', // e.g. { en: 'Stone-look PLA', nl: 'PLA met steenlook' }
     description: null, // e.g. { en: 'A few lines...', nl: 'Een paar regels...' }
   },
   {
     id: 'statue-2',
-    name: { en: 'Statue name', nl: 'Naam van het beeld' },
-    size: '00 cm',
-    photo: null,
-    price: null,
-    material: null,
+    name: { en: 'Stone structure statue on pedestal with text', nl: 'Stenen structuur beeldje op voetstuk met tekst' },
+    size: '20 cm',
+    photo: 'images/Johas_patricia_daisy.JPG',
+    price: 130.00,
+    material: 'PLA met steen en brons structuur',
     description: null,
   },
-  {
-    id: 'statue-3',
-    name: { en: 'Statue name', nl: 'Naam van het beeld' },
-    size: '00 cm',
-    photo: null,
-    price: null,
-    material: null,
-    description: null,
-  },
+  // turned of the third item
+  //{
+  //  id: 'statue-3',
+  //  name: { en: 'Statue name', nl: 'Naam van het beeld' },
+  //  size: '00 cm',
+  //  photo: null,
+  //  price: null,
+  //  material: null,
+  //  description: null,
+  //},
 ];
 
 // ---------------------------------------------------------------------------
 // Delivery and discount codes
 // ---------------------------------------------------------------------------
 export const delivery = {
-  area: { en: 'the Netherlands', nl: 'Nederland' },
+  area: { en: 'the Netherlands and Belgium', nl: 'Nederland en België' },
 
   // Every delivery option is free when the products cost this much or more,
   // after the discount. In euros. Use null for no free delivery.
@@ -125,13 +120,13 @@ export const delivery = {
       id: 'netherlands',
       name: { en: 'Delivery in the Netherlands', nl: 'Bezorging in Nederland' },
       cost: 4.95,
-      time: null,
+      time: { en: '3 to 5 working days', nl: '3 tot 5 werkdagen' },
     },
     {
-      id: 'option-2',
-      name: { en: 'Delivery in Belgium', nl: 'Bezorging in Belgie' }, // TODO: fill in, or remove this option
+      id: 'belgium',
+      name: { en: 'Delivery in Belgium', nl: 'Bezorging in België' },
       cost: 4.95,
-      time: null,
+      time: { en: '3 to 5 working days', nl: '3 tot 5 werkdagen' },
     },
   ],
 };
@@ -161,6 +156,10 @@ export const common = {
   home: { en: 'home', nl: 'home' },
   mainMenu: { en: 'Main menu', nl: 'Hoofdmenu' },
   fillIn: { en: 'fill in', nl: 'nog invullen' }, // marks facts that are still null
+  // Messages in all forms. The limits are in formLimits.js.
+  fieldMissing: { en: 'Please fill this in.', nl: 'Vul dit in.' },
+  emailInvalid: { en: 'Enter a full email address, like name@example.com.', nl: 'Vul een volledig e-mailadres in, zoals naam@voorbeeld.nl.' },
+  fieldFull: { en: 'maximum reached', nl: 'maximum bereikt' },
   whatsappButton: { en: 'Chat with Hoshira on WhatsApp', nl: 'Chat met Hoshira via WhatsApp' },
 };
 
@@ -409,7 +408,7 @@ export const cart = {
 // ---------------------------------------------------------------------------
 // Words between { } are filled in automatically, so a fact lives in one place:
 //   {deliveryArea} {freeFrom}                     from  delivery  above
-//   {companyName} {companyAddress}                from  company   above
+//   {companyName} {companyAddress}                from  aboutCompany.js
 //   {messageRetention}                            from  privacyFacts  above
 //   {email} {contact} {returns} {privacy} {withdraw} {consuwijzer}
 //   {privacyAuthority}                            become links
@@ -477,14 +476,8 @@ export const returns = {
     },
   ],
 
-  companyTitle: { en: 'Company details', nl: 'Bedrijfsgegevens' },
-
   // Names of the automatic facts, shown in  [fill in: ...]  while they are null.
   labels: {
-    companyName: { en: 'Company name', nl: 'Bedrijfsnaam' },
-    companyAddress: { en: 'Address', nl: 'Adres' },
-    kvkNumber: { en: 'KvK number', nl: 'KvK-nummer' },
-    vatNumber: { en: 'VAT number', nl: 'Btw-id' },
     deliveryCost: { en: 'Delivery cost', nl: 'Bezorgkosten' },
     deliveryArea: { en: 'Delivery area', nl: 'Bezorggebied' },
     deliveryTime: { en: 'Delivery time', nl: 'Levertijd' },
