@@ -35,9 +35,10 @@
 export const settings = {
   brandName: 'Hoshira',
 
+  // Your phone number: for WhatsApp, and shown on the company page.
   // International format, digits only: no +, no spaces, no leading 0.
   // Example for a Dutch mobile 06 12345678  ->  '31612345678'
-  whatsappNumber: '31613434347', // TODO: real number
+  whatsappNumber: '31617778884',
 
   // Shown on the site as the contact address.
   email: 'info@hoshira.nl',
@@ -49,6 +50,9 @@ export const settings = {
 
 // Built from the number above, no need to change.
 export const whatsappUrl = `https://wa.me/${settings.whatsappNumber}`;
+export const phoneUrl = `tel:+${settings.whatsappNumber}`;
+// '31612345678' -> '+31 6 12345678'
+export const phoneText = `+${settings.whatsappNumber.replace(/^316/, '31 6 ')}`;
 
 // ---------------------------------------------------------------------------
 // Privacy facts (used on the privacy page)
@@ -116,13 +120,13 @@ export const delivery = {
       id: 'netherlands',
       name: { en: 'Delivery in the Netherlands', nl: 'Bezorging in Nederland' },
       cost: 4.95,
-      time: null,
+      time: { en: '3 to 5 working days', nl: '3 tot 5 werkdagen' },
     },
     {
       id: 'belgium',
       name: { en: 'Delivery in Belgium', nl: 'Bezorging in België' },
       cost: 4.95,
-      time: null,
+      time: { en: '3 to 5 working days', nl: '3 tot 5 werkdagen' },
     },
   ],
 };
@@ -152,6 +156,10 @@ export const common = {
   home: { en: 'home', nl: 'home' },
   mainMenu: { en: 'Main menu', nl: 'Hoofdmenu' },
   fillIn: { en: 'fill in', nl: 'nog invullen' }, // marks facts that are still null
+  // Messages in all forms. The limits are in formLimits.js.
+  fieldMissing: { en: 'Please fill this in.', nl: 'Vul dit in.' },
+  emailInvalid: { en: 'Enter a full email address, like name@example.com.', nl: 'Vul een volledig e-mailadres in, zoals naam@voorbeeld.nl.' },
+  fieldFull: { en: 'maximum reached', nl: 'maximum bereikt' },
   whatsappButton: { en: 'Chat with Hoshira on WhatsApp', nl: 'Chat met Hoshira via WhatsApp' },
 };
 

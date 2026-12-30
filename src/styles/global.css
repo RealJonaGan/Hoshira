@@ -278,6 +278,8 @@ a:hover { color: #4e3125; }
 :is(.contact-card, .cart-summary, .form-card) input:focus, :is(.contact-card, .cart-summary, .form-card) select:focus, :is(.contact-card, .cart-summary, .form-card) textarea:focus { outline: none; border-color: var(--umber); background: #fff; }
 .form-footer { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
 .spam-trap { display: none; }
+.field-count { align-self: flex-end; font-size: 12px; font-weight: 400; color: var(--muted); }
+.field-count.is-full { color: #8a3b24; }
 .form-error { color: #8a3b24; font-size: 14px; }
 .thanks { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; padding-block: 32px; }
 

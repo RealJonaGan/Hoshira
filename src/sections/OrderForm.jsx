@@ -1,6 +1,7 @@
 /* © 2026 Hoshira. All rights reserved. See LICENSE. */
 import { useState } from 'react';
 import { cart } from '../content.js';
+import FormField from '../components/FormField.jsx';
 import RichText from '../components/RichText.jsx';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 import { sendOrder } from '../services/checkout.js';
@@ -30,18 +31,9 @@ export default function OrderForm({ onSent }) {
 
   return (
     <form className="order-form" onSubmit={handleSubmit}>
-      <label>
-        {t(order.name)}
-        <input name="name" type="text" autoComplete="name" required />
-      </label>
-      <label>
-        {t(order.email)}
-        <input name="email" type="email" autoComplete="email" required />
-      </label>
-      <label>
-        {t(order.note)}
-        <textarea name="note" rows="2" />
-      </label>
+      <FormField name="name" label={order.name} autoComplete="name" required />
+      <FormField name="email" type="email" label={order.email} autoComplete="email" required />
+      <FormField name="note" label={order.note} rows={2} />
       {/* Spam trap: hidden from people, bots fill it in and get ignored */}
       <input type="checkbox" name="botcheck" className="spam-trap" tabIndex="-1" autoComplete="off" aria-hidden="true" />
 

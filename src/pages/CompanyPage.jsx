@@ -1,6 +1,6 @@
 /* © 2026 Hoshira. All rights reserved. See LICENSE. */
 import { company, companyPage } from '../aboutCompany.js';
-import { settings } from '../content.js';
+import { phoneText, phoneUrl, settings } from '../content.js';
 import FillIn from '../components/FillIn.jsx';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 
@@ -19,6 +19,10 @@ export default function CompanyPage() {
             <dd><FillIn value={value} label={labels[detail]} /></dd>
           </div>
         ))}
+        <div>
+          <dt>{t(labels.phone)}</dt>
+          <dd><a href={phoneUrl}>{phoneText}</a></dd>
+        </div>
         <div>
           <dt>{t(labels.email)}</dt>
           <dd><a href={`mailto:${settings.email}`}>{settings.email}</a></dd>

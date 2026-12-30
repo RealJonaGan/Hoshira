@@ -1,6 +1,7 @@
 /* © 2026 Hoshira. All rights reserved. See LICENSE. */
 import { useState } from 'react';
 import { cart } from '../content.js';
+import { formLimits } from '../formLimits.js';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 import { useCart } from '../shop/CartContext.jsx';
 
@@ -35,6 +36,7 @@ export default function DiscountCode() {
           id="discount-code"
           name="code"
           type="text"
+          maxLength={formLimits.code}
           autoComplete="off"
           autoCapitalize="characters"
           required

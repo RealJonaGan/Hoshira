@@ -64,6 +64,7 @@ wrangler.jsonc        Settings for Cloudflare
 src/
   content.js          ALL texts, photos, WhatsApp number and email (edit here)
   aboutCompany.js     Company details (edit here)
+  formLimits.js       The most characters for each form field (edit here)
   App.jsx             Picks the page: home, #shop, #product/..., #cart, #returns,
                       #withdraw, #privacy, #about-company, #contact
   i18n/               Remembers the chosen language (English / Dutch)

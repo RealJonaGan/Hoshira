@@ -1,6 +1,7 @@
 /* © 2026 Hoshira. All rights reserved. See LICENSE. */
 import { useState } from 'react';
 import { withdrawal } from '../content.js';
+import FormField from '../components/FormField.jsx';
 import RichText from '../components/RichText.jsx';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 import { sendWithdrawal } from '../services/withdrawalForm.js';
@@ -28,19 +29,9 @@ export default function WithdrawalForm({ onSent }) {
 
   return (
     <form className="withdrawal-form" onSubmit={handleSubmit}>
-      <label>
-        {t(form.name)}
-        <input name="name" type="text" autoComplete="name" required />
-      </label>
-      <label>
-        {t(form.email)}
-        <input name="email" type="email" autoComplete="email" required />
-      </label>
-      <label>
-        {t(form.order)}
-        <span className="hint">{t(form.orderHint)}</span>
-        <textarea name="order" rows="3" required />
-      </label>
+      <FormField name="name" label={form.name} autoComplete="name" required />
+      <FormField name="email" type="email" label={form.email} autoComplete="email" required />
+      <FormField name="order" label={form.order} hint={form.orderHint} rows={3} required />
       {/* Spam trap: hidden from people, bots fill it in and get ignored */}
       <input type="checkbox" name="botcheck" className="spam-trap" tabIndex="-1" autoComplete="off" aria-hidden="true" />
 

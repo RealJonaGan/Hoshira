@@ -1,0 +1,7 @@
+# Security settings that Cloudflare sends along with every page
+/*
+  # Other websites can't show this site inside theirs
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

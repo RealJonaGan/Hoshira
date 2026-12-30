@@ -27,9 +27,10 @@ export const companyPage = {
   title: { en: 'Company details', nl: 'Bedrijfsgegevens' }, // also the link in the footer
   labels: {
     legalName: { en: 'Company name', nl: 'Bedrijfsnaam' },
-   // address: { en: 'Address', nl: 'Adres' },
+    address: { en: 'Address', nl: 'Adres' },
     kvkNumber: { en: 'KvK number', nl: 'KvK-nummer' },
     vatNumber: { en: 'VAT number', nl: 'Btw-id' },
+    phone: { en: 'Phone', nl: 'Telefoon' },
     email: { en: 'Email', nl: 'E-mail' },
   },
 };
